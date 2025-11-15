@@ -6,7 +6,11 @@ class Settings:
         # 屏幕设置
         self.screen_width = 1200
         self.screen_height = 750
-        self.bg_color = (230, 230, 230)
+        self.bg_color = (20, 20, 40)  # Dark blue background for space theme
+
+        # 图片尺寸设置（可以调整这些值来改变图片大小）
+        self.ship_width = 50  # 飞船宽度（像素）
+        self.alien_width = 50  # 外星人宽度（像素）
 
         # 飞船设置（核心修改：降低移动速度）
         self.ship_limit = 3  # 飞船数量
@@ -23,7 +27,7 @@ class Settings:
         self.fleet_drop_speed = 5  # 外星人下落速度不变
 
         # 道具系统设置（速度提升效果也会按比例降低）
-        self.powerup_size = 30
+        self.powerup_size = 40
         self.powerup_color = (255, 215, 0)
         self.powerup_speed = 0.8
         self.powerup_direction_change_interval = 2000  # 道具方向改变间隔（毫秒）

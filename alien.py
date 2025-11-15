@@ -16,21 +16,40 @@ class Alien(Sprite):
         self.points = 50  # 默认分数
         self.speed_multiplier = 1.0  # 速度倍率
 
-        # 根据类型设置不同属性
-        if self.type == 2:  # 快速外星人
-            self.image = pygame.image.load('images/fast_alien.bmp')  # 若没有图片可替换为颜色块
-            self.speed_multiplier = 1.5
-            self.points = 100
-        elif self.type == 3:  # 重装外星人
-            self.image = pygame.image.load('images/heavy_alien.bmp')  # 若没有图片可替换为颜色块
-            self.speed_multiplier = 0.7
-            self.points = 150
-            self.health = 2  # 需要2发子弹消灭
-        else:  # 普通外星人（默认）
-            self.image = pygame.image.load('images/alien.bmp')  # 若没有图片可替换为颜色块
-            # 若没有图片，可用下面的代码生成颜色块
-            # self.image = pygame.Surface((50, 40))
-            # self.image.fill((0, 255, 0))  # 绿色普通外星人
+        # 根据类型设置不同属性并加载缩放后的图像
+        target_width = self.settings.alien_width  # 从设置中获取目标宽度
+        
+        try:
+            if self.type == 2:  # 快速外星人
+                original_image = pygame.image.load('images/fast_alien.bmp')
+                self.speed_multiplier = 1.5
+                self.points = 100
+            elif self.type == 3:  # 重装外星人
+                original_image = pygame.image.load('images/heavy_alien.bmp')
+                self.speed_multiplier = 0.7
+                self.points = 150
+                self.health = 2  # 需要2发子弹消灭
+            else:  # 普通外星人（默认）
+                original_image = pygame.image.load('images/alien.bmp')
+            
+            # 自动缩放到合适大小（保持宽高比）
+            original_width, original_height = original_image.get_size()
+            scale_factor = target_width / original_width
+            target_height = int(original_height * scale_factor)
+            self.image = pygame.transform.smoothscale(original_image, (target_width, target_height))
+            
+        except:
+            # 若没有图片，用颜色块替代
+            fallback_size = (self.settings.alien_width, int(self.settings.alien_width * 0.8))
+            if self.type == 2:
+                self.image = pygame.Surface(fallback_size)
+                self.image.fill((255, 255, 0))  # 黄色快速外星人
+            elif self.type == 3:
+                self.image = pygame.Surface(fallback_size)
+                self.image.fill((255, 0, 0))  # 红色重装外星人
+            else:
+                self.image = pygame.Surface(fallback_size)
+                self.image.fill((0, 255, 0))  # 绿色普通外星人
 
         self.rect = self.image.get_rect()
 

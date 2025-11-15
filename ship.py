@@ -10,11 +10,19 @@ class Ship(Sprite):
         self.settings = ai_game.settings
         self.screen_rect = ai_game.screen.get_rect()
 
-        # 加载飞船图像（或使用颜色块）
-        self.image = pygame.image.load('images/ship.bmp')
-        # 若没有图片，用颜色块替代：
-        # self.image = pygame.Surface((50, 40))
-        # self.image.fill((60, 60, 60))  # 深灰色
+        # 加载飞船图像并缩放到合适大小
+        try:
+            original_image = pygame.image.load('images/ship.bmp')
+            # 自动缩放到设置中指定的大小（保持宽高比）
+            target_width = self.settings.ship_width
+            original_width, original_height = original_image.get_size()
+            scale_factor = target_width / original_width
+            target_height = int(original_height * scale_factor)
+            self.image = pygame.transform.smoothscale(original_image, (target_width, target_height))
+        except:
+            # 若没有图片，用颜色块替代
+            self.image = pygame.Surface((self.settings.ship_width, int(self.settings.ship_width * 0.8)))
+            self.image.fill((60, 60, 60))  # 深灰色
 
         self.rect = self.image.get_rect()
         # 初始位置：屏幕底部中央
